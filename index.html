@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Modak&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <button id="btn-carrito-flotante" class="boton-abrir" onclick="abrirCarrito()">🛒</button>
+    <button id="formulario" class="formu" onclick="abrirPanel()">📋</button>
+    
+    <div id="contenedorProyectos" class="panel-oculto">
+    <section class="panel">
+        <button class="cerrar-btn" onclick="cerrarPanel()">×</button>
+        <h2>REGISTRAR NUEVO PRODUCTO</h2>
+        <label>NOMBRE DEL PRODUCTO:</label>
+        <input type="text" id="nombreProyecto" >
+        <label >DESCRIPCION:</label>
+        <input type="text" id="descripcionProyecto" >
+        <label >PRECIO:</label>
+        <input  id="precioProyecto" >
+        <label >IMAGEN:</label>
+        <input type="file" id="imagenProyecto" accept="image/*">
+        <div id="ii">
+            <button onclick="agregarProyectoFinal()">AGREGAR PRODUCTO NUEVO</button>
+            <button onclick="eliminarUltimoProyecto()">ELIMINAR ULTIMO PRODUCTO</button>
+        </div>
+        
+    </section>
+</div>
+
+</section>
+    </div>
+
+    <div id="ventana-carrito" class="carrito-oculto">
+        <button id="bttn" onclick="cerrarCarrito()">×</button>
+        <h4> FACTURA </h4>
+        <ul id="lista-articulos"></ul>
+        <p>Total: $<span id="total-precio">0</span></p>
+        <div id="ii">
+            <button onclick="eliminarPedido()">BORRAR</button>
+            <button id="btn-pagar" onclick="procesarPagoAsincrono()">FINALIZAR PEDIDO</button>
+        </div>
+    </div>
+    <header>
+        <h1>CAFETERIA ISARIS</h1>
+    </header>
+    <section id="grid">
+        <article class="card">
+            <img src="cappuccino.jpg" alt="pinterest">
+            <div class="content">
+                <h2>CAPPUCCINO</h2>
+                <h3>$12.000</h3>
+                <p> Combina un tercio de café expreso, un tercio de leche vaporizada y un tercio de espuma de leche.</p>
+                <button onclick="agregarAlCarrito('CAPPUCCINO', 12000)">AGREGAR</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="icedlatte.webp" alt="pinterest">
+            <div class="content">
+                <h2>ICED LATTE</h2>
+                <h3>$19.700</h3>
+                <p>Bebida helada con café espresso 100% colombiano, combinado con hielo y leche de tu preferencia.</p>
+                <button onclick="agregarAlCarrito('ICED LATTE', 19700)">AGREGAR</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="dalgona.jpg" alt="pinterest">
+            <div class="content">
+                <h2>DALGONA COFFEE</h2>
+                <h3>$19.700</h3>
+                <p> Partes iguales de café, azúcar y agua hasta crear una crema de textura densa y esponjosa</p>
+                <button onclick="agregarAlCarrito('DALGONA COFFEE', 19700)">AGREGAR</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="expresso.webp" alt="pinterest">
+            <div class="content">
+                <h2>ESPRESSO</h2>
+                <h3>$13.900</h3>
+                <p>Nuestro rico espresso marcado con una cucharada de leche al vapor y espuma.</p>
+                <button onclick="agregarAlCarrito('ESPRESSO', 13900)">AGREGAR</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="machiatto.jpg" alt="pinterest">
+            <div class="content">
+                <h2>MACCHIATO</h2>
+                <h3>$18.500</h3>
+                <p>De leche vaporizada con jarabe de vainilla, con espresso y terminada con una rejilla de caramelo.</p>
+                <button onclick="agregarAlCarrito('MACCHIATO', 18500)">AGREGAR</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="fresa.jpg" alt="pinterest">
+            <div class="content">
+                <h2>MILKSHAKE</h2>
+                <h3>$20.500</h3>
+                <p>Nuestro Strawberry Milshake combinado con leche de coco para una sensación cremosa y refrescante.</p>
+                <button onclick="agregarAlCarrito('MILKSHAKE', 20500)">AGREGAR</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="Matcha Coconut Lemonade.jpg" alt="pinterest">
+            <div class="content">
+                <h2>MATCHA</h2>
+                <h3>$20.500</h3>
+                <p>Bebida licuada de té matcha, mezclada con jarabe clásico, hielo y leche, terminada con crema batida.</p>
+                <button onclick="agregarAlCarrito('MATCHA', 20500)">AGREGAR</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="Classic Matcha Lemonade.jpg" alt="pinterest">
+            <div class="content">
+                <h2>MATCHA LEMONADE</h2>
+                <h3>$19.900</h3>
+                <p>Bebida que combina el sabor del té verde matcha con el toque cítrico de la limonada tradicional.</p>
+                <button onclick="agregarAlCarrito('MATCHA LEMONADE', 19900)">AGREGAR</button>
+            </div>
+        </article>
+
+        
+    </section>
+    
+</body>
+<script src="app.js"></script>
+</html>
